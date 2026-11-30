@@ -1,0 +1,10 @@
+# requirements.txt
+fastapi
+uvicorn
+python-multipart
+jinja2
+Pillow
+pytesseract
+PyMuPDF
+numpy
+openpyxl

@@ -1,0 +1,12 @@
+# Database lokal hasil OCR (jangan ikut ke GitHub)
+data/
+
+# Folder hasil sementara
+uploads/
+.venv/
+__pycache__/
+*.pyc
+*.log
+
+# File hasil demo (bisa di-commit bila ingin jadi bukti portofolio)
+# data_hasil.xlsx

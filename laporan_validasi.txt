@@ -1,0 +1,14 @@
+LAPORAN VALIDASI — OCR DOCUMENT ENTRY (lokal, offline)
+==============================================================
+01_invoice_cetak.png [ocr_gambar] -> 8/8 cocok
+02_surat_keterangan.png [ocr_gambar] -> 8/8 cocok
+03_kwitansi.png [ocr_gambar] -> 8/8 cocok
+04_formulir_penjaminan.png [ocr_gambar] -> 8/8 cocok
+05_surat_pabrik.png [ocr_gambar] -> 8/8 cocok
+06_invoice_tulisan.png [ocr_gambar] -> 8/8 cocok
+07_kwitansi_tulisan.png [ocr_gambar] -> 8/8 cocok
+08_surat_berderau.png [ocr_gambar] -> 8/8 cocok
+09_formulir_scan.pdf [ocr_pdf] -> 8/8 cocok
+10_invoice_digital.pdf [teks_pdf] -> 8/8 cocok
+==============================================================
+TOTAL: 80/80 pengecekan cocok (100%)

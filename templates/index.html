@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCR Document Entry — Portfolio</title>
+<style>
+  :root { --bg:#f4f6f8; --card:#fff; --ink:#1f2933; --muted:#64748b; --line:#dce3ea; --biru:#2563eb; --hijau:#0f9d58; --kuning:#fff4cc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#12233b; color:#fff; padding:18px 26px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { margin:0; font-size:20px; }
+  .badge { background:#163a63; border:1px solid #3a5f8f; padding:5px 11px; border-radius:20px; font-size:12px; }
+  main { max-width:1200px; margin:22px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:18px; box-shadow:0 2px 8px rgba(15,35,60,.05); }
+  .card h2 { margin:0 0 12px; font-size:16px; }
+  button { border:0; border-radius:8px; padding:9px 14px; background:var(--biru); color:#fff; cursor:pointer; font-size:14px; }
+  button.secondary { background:#e8eef6; color:#1d3b63; }
+  button.stop { background:#dc2626; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .baris { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .tombol-pilih { position:relative; display:inline-block; border:1px solid var(--line); border-radius:8px; padding:9px 14px; background:#e8eef6; color:#1d3b63; cursor:pointer; font-size:14px; white-space:nowrap; }
+  .tombol-pilih input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+  .kotak-nama { flex:1; min-width:240px; max-width:520px; border:1px solid var(--line); border-radius:8px; padding:9px 12px; background:#fff; color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .petunjuk { color:var(--muted); font-size:13px; line-height:1.6; }
+  .tabelwrap { overflow:auto; max-height:620px; position:relative; }
+  .caribar { position:sticky; top:0; z-index:6; background:#eef3f8; border-bottom:1px solid var(--line); padding:8px 10px; display:flex; gap:10px; align-items:center; height:46px; }
+  .caribar input { flex:1; max-width:520px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:1050px; }
+  th, td { border:1px solid var(--line); padding:6px; text-align:left; vertical-align:top; }
+  th { background:#eef3f8; position:sticky; top:46px; z-index:5; }
+  input, textarea, select { width:100%; border:1px solid var(--line); border-radius:5px; padding:5px; font:inherit; font-size:13px; }
+  textarea { min-height:58px; resize:vertical; font-family:Consolas,monospace; }
+  .flag { background:var(--kuning); }
+  #pesan { min-height:22px; font-size:13px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OCR Document Entry</h1>
+  <span class="badge">● PORTFOLIO — OCR DOKUMEN</span>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Pilih dokumen dari galeri atau foto</h2>
+    <div class="baris">
+      <label class="tombol-pilih">
+        Pilih file
+        <input type="file" id="fileInput" multiple accept="image/*,.pdf">
+      </label>
+      <div id="namaFilePilihan" class="kotak-nama">No file chosen</div>
+      <button id="btnProses" disabled>Upload</button>
+    </div>
+    <div id="pesan"></div>
+    <p class="petunjuk">
+      Di HP, tombol ini membuka pilihan galeri atau kamera yang tersedia di perangkatmu; di PC membuka pemilih file.
+      Saat pertama kali memilih foto, sistem akan meminta izin akses. Boleh pilih beberapa file sekaligus — gambar maupun PDF.
+      PDF berisi teks dibaca langsung, sedangkan PDF hasil scan di-OCR.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>2. Koreksi hasil, lalu unduh Excel</h2>
+    <div class="baris" style="margin-bottom:10px">
+      <button id="btnUnduh" class="secondary" disabled>Unduh data_hasil.xlsx</button>
+      <button id="btnKosongkan" class="stop" disabled>Kosongkan tabel</button>
+      <span id="statusSimpan" class="petunjuk"></span>
+      <span class="petunjuk">Editan tersimpan otomatis. Kolom bisa dikoreksi sebelum diunduh; baris ber-flag kuning sebaiknya dicek dulu.</span>
+    </div>
+    <div class="tabelwrap">
+      <div class="caribar">
+        <input id="cari" type="search" placeholder="Cari di semua kolom: nomor, nama, alamat, keterangan, teks mentah...">
+        <span id="infoCari" class="petunjuk"></span>
+      </div>
+      <table id="tabel">
+        <thead><tr>
+          <th>No</th><th>Nama File</th><th>Jenis</th><th>Nomor</th><th>Tanggal</th>
+          <th>Nama</th><th>Alamat</th><th>NPWP/NIK</th><th>Jumlah</th>
+          <th>Keterangan</th><th>Flag</th><th>Teks Mentah (hasil OCR)</th>
+        </tr></thead>
+        <tbody id="bodyTabel"><tr><td colspan="12" class="petunjuk">Belum ada data. Proses dokumen dulu.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const namaFilePilihan = document.getElementById('namaFilePilihan');
+const pesan = document.getElementById('pesan');
+const btnProses = document.getElementById('btnProses');
+const btnUnduh = document.getElementById('btnUnduh');
+let berkas = [];
+let barisData = [];
+let timerSimpan = null;
+const modeDemo = new URLSearchParams(location.search).get('demo') === '1';
+
+function jadwalkanSimpan() {
+  const status = document.getElementById('statusSimpan');
+  if (modeDemo) {
+    status.textContent = 'Mode demo: tidak menulis ke database.';
+    return;
+  }
+  status.textContent = 'Menunggu menyimpan...';
+  clearTimeout(timerSimpan);
+  timerSimpan = setTimeout(simpanKeServer, 1500);
+}
+
+async function simpanKeServer() {
+  const status = document.getElementById('statusSimpan');
+  clearTimeout(timerSimpan);
+  simpanEdit();
+  try {
+    const resp = await fetch('/api/simpan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(barisData)
+    });
+    const data = await resp.json();
+    status.textContent = `Tersimpan: ${data.tersimpan} baris (${new Date().toLocaleTimeString('id-ID')})`;
+  } catch (e) {
+    status.textContent = 'Gagal menyimpan: ' + e.message;
+  }
+}
+
+function tampilkanDaftar() {
+  if (!berkas.length) {
+    namaFilePilihan.textContent = 'No file chosen';
+    namaFilePilihan.title = '';
+  } else {
+    const nama = berkas.map(f => f.name);
+    namaFilePilihan.textContent = nama.join('; ');
+    namaFilePilihan.title = nama.join('\n');
+  }
+  btnProses.disabled = berkas.length === 0;
+}
+
+fileInput.onchange = () => {
+  for (const f of fileInput.files) berkas.push(f);
+  fileInput.value = '';
+  tampilkanDaftar();
+};
+
+btnProses.onclick = async () => {
+  btnProses.disabled = true;
+  pesan.textContent = 'Membaca dokumen... ini bisa memakan beberapa detik.';
+  const fd = new FormData();
+  berkas.forEach(f => fd.append('files', f));
+  try {
+    const resp = await fetch('/api/ocr', { method: 'POST', body: fd });
+    const data = await resp.json();
+    data.results.forEach(b => barisData.push(b));
+    document.getElementById('cari').value = '';
+    tampilkanTabel();
+    jadwalkanSimpan();
+    pesan.textContent = `${data.results.length} dokumen ditambahkan. Total ${barisData.length} baris.`;
+  } catch (e) {
+    pesan.textContent = 'Gagal memproses: ' + e.message;
+  } finally {
+    btnProses.disabled = berkas.length === 0;
+  }
+};
+
+const KOLOM = ['nama_file','jenis','nomor','tanggal','nama','alamat','identitas','jumlah','keterangan','flag_review','teks_mentah'];
+
+function simpanEdit() {
+  document.querySelectorAll('#bodyTabel [data-kolom]').forEach(el => {
+    const indeks = Number(el.dataset.baris);
+    if (barisData[indeks]) barisData[indeks][el.dataset.kolom] = el.value;
+  });
+}
+
+function tampilkanTabel() {
+  const body = document.getElementById('bodyTabel');
+  const query = document.getElementById('cari').value.trim().toLowerCase();
+  const daftar = query
+    ? barisData.filter(b => KOLOM.some(k => String(b[k] || '').toLowerCase().includes(query)))
+    : barisData;
+  document.getElementById('infoCari').textContent = query
+    ? `${daftar.length} dari ${barisData.length} baris cocok`
+    : '';
+  if (!daftar.length) {
+    body.innerHTML = '<tr><td colspan="12" class="petunjuk">Tidak ada baris yang cocok.</td></tr>';
+    btnUnduh.disabled = barisData.length === 0;
+    document.getElementById('btnKosongkan').disabled = barisData.length === 0;
+    return;
+  }
+  body.innerHTML = '';
+  daftar.forEach(b => {
+    const i = barisData.indexOf(b);
+    const tr = document.createElement('tr');
+    const no = document.createElement('td');
+    no.textContent = i + 1;
+    tr.appendChild(no);
+    KOLOM.forEach((k, ki) => {
+      const td = document.createElement('td');
+      let el;
+      if (k === 'teks_mentah') {
+        el = document.createElement('textarea');
+        el.readOnly = true;
+        el.value = b[k] || '';
+      } else if (k === 'flag_review') {
+        el = document.createElement('select');
+        ['Tidak','Ya'].forEach(v => {
+          const o = document.createElement('option');
+          o.value = v; o.textContent = v;
+          if (b[k] === v) o.selected = true;
+          el.appendChild(o);
+        });
+      } else {
+        el = document.createElement('input');
+        el.type = 'text';
+        el.value = b.error ? ('ERROR: ' + b.error) : (b[k] || '');
+        if (k === 'nama_file') el.readOnly = true;
+      }
+      el.dataset.kolom = k;
+      el.dataset.baris = i;
+      if (k === 'flag_review' && b[k] === 'Ya') td.className = 'flag';
+      if (b.error && ki === 0) td.colSpan = 11;
+      td.appendChild(el);
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  btnUnduh.disabled = barisData.length === 0;
+  document.getElementById('btnKosongkan').disabled = barisData.length === 0;
+}
+
+btnUnduh.onclick = async () => {
+  simpanEdit();
+  const resp = await fetch('/api/export', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(barisData)
+  });
+  const blob = await resp.blob();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'data_hasil.xlsx';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  pesan.textContent = 'data_hasil.xlsx berhasil diunduh.';
+};
+
+document.getElementById('cari').addEventListener('input', () => { simpanEdit(); tampilkanTabel(); });
+
+const tabelEl = document.getElementById('bodyTabel');
+tabelEl.addEventListener('input', e => { if (e.target.dataset.kolom) jadwalkanSimpan(); });
+tabelEl.addEventListener('change', e => { if (e.target.dataset.kolom) jadwalkanSimpan(); });
+
+document.getElementById('btnKosongkan').onclick = async () => {
+  if (!confirm('Hapus semua baris dari tabel dan database lokal?')) return;
+  await fetch('/api/simpan', { method: 'DELETE' });
+  barisData = [];
+  document.getElementById('cari').value = '';
+  tampilkanTabel();
+  document.getElementById('statusSimpan').textContent = 'Tabel dikosongkan.';
+};
+
+if (!modeDemo) {
+  fetch('/api/simpan')
+    .then(r => r.json())
+    .then(d => {
+      if (d.results && d.results.length) {
+        barisData = d.results;
+        tampilkanTabel();
+        document.getElementById('statusSimpan').textContent = `${barisData.length} baris dipulihkan dari database lokal.`;
+        pesan.textContent = `${barisData.length} data tersimpan berhasil dimuat.`;
+      }
+    })
+    .catch(e => { document.getElementById('statusSimpan').textContent = 'Gagal memuat data tersimpan: ' + e.message; });
+}
+
+if (modeDemo) {
+  pesan.textContent = 'Mode demo: memuat 10 dokumen contoh...';
+  fetch('/api/demo')
+    .then(r => r.json())
+    .then(d => {
+      barisData = d.results;
+      document.getElementById('cari').value = '';
+      tampilkanTabel();
+      pesan.textContent = `Mode demo: ${barisData.length} dokumen contoh siap dikoreksi / diunduh.`;
+    })
+    .catch(e => { pesan.textContent = 'Gagal memuat demo: ' + e.message; });
+}
+</script>
+</body>
+</html>

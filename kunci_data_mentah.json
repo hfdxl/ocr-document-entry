@@ -1,0 +1,112 @@
+[
+  {
+    "file": "11_surat_jalan.jpg",
+    "jenis": "Surat",
+    "nomor": "SJ/2026/101",
+    "tanggal": "01/07/2026",
+    "nama": "CV Maju Sejahtera",
+    "alamat": "Jl. Diponegoro No. 27",
+    "identitas": "",
+    "jumlah": "",
+    "keterangan": "Pengiriman barang ke gudang"
+  },
+  {
+    "file": "12_invoice_scan.jpg",
+    "jenis": "Invoice",
+    "nomor": "INV/2026/102",
+    "tanggal": "04/07/2026",
+    "nama": "PT Sumber Rejeki",
+    "alamat": "Jl. Gatot Subroto No. 8",
+    "identitas": "03.456.789.0-015.000",
+    "jumlah": "875.000",
+    "keterangan": "Pembayaran jasa cetak"
+  },
+  {
+    "file": "13_kwitansi_digital.pdf",
+    "jenis": "Kwitansi",
+    "nomor": "KWT/2026/103",
+    "tanggal": "07/07/2026",
+    "nama": "Andi Saputra",
+    "alamat": "Jl. Ahmad Yani No. 3",
+    "identitas": "",
+    "jumlah": "250.000",
+    "keterangan": "Penerimaan pembayaran"
+  },
+  {
+    "file": "14_formulir_tangan.jpg",
+    "jenis": "Formulir",
+    "nomor": "FM/2026/104",
+    "tanggal": "10/07/2026",
+    "nama": "Siti Rahayu",
+    "alamat": "Jl. Flamboyan No. 6",
+    "identitas": "04.567.890.1-016.000",
+    "jumlah": "",
+    "keterangan": "Pengajuan data nasabah"
+  },
+  {
+    "file": "15_surat_keterangan.jpg",
+    "jenis": "Surat Keterangan",
+    "nomor": "210/SK/2026",
+    "tanggal": "14/07/2026",
+    "nama": "Rizky Ananda",
+    "alamat": "Jl. Pahlawan No. 19",
+    "identitas": "",
+    "jumlah": "",
+    "keterangan": "Keterangan domisili"
+  },
+  {
+    "file": "16_nota_dinas.pdf",
+    "jenis": "Lainnya",
+    "nomor": "ND/2026/106",
+    "tanggal": "17/07/2026",
+    "nama": "Bagian Keuangan",
+    "alamat": "Jl. Diponegoro No. 27",
+    "identitas": "",
+    "jumlah": "",
+    "keterangan": "Pemberitahuan rapat"
+  },
+  {
+    "file": "17_invoice_tulis.jpg",
+    "jenis": "Invoice",
+    "nomor": "INV/2026/107",
+    "tanggal": "20/07/2026",
+    "nama": "Toko Berkah",
+    "alamat": "Jl. Pasar No. 11",
+    "identitas": "",
+    "jumlah": "430.000",
+    "keterangan": "Pembelian perlengkapan"
+  },
+  {
+    "file": "18_kwitansi_scan.pdf",
+    "jenis": "Kwitansi",
+    "nomor": "KWT/2026/108",
+    "tanggal": "22/07/2026",
+    "nama": "Dewi Kartika",
+    "alamat": "Jl. Kenanga No. 9",
+    "identitas": "",
+    "jumlah": "600.000",
+    "keterangan": "Pelunasan tagihan"
+  },
+  {
+    "file": "19_surat_pabrik.jpg",
+    "jenis": "Surat",
+    "nomor": "145/SP/VII/2026",
+    "tanggal": "25/07/2026",
+    "nama": "CV Maju Sejahtera",
+    "alamat": "Jl. Industri No. 14",
+    "identitas": "",
+    "jumlah": "",
+    "keterangan": "Konfirmasi stok bahan baku"
+  },
+  {
+    "file": "20_formulir_berderau.jpg",
+    "jenis": "Formulir",
+    "nomor": "FM/2026/110",
+    "tanggal": "28/07/2026",
+    "nama": "Fajar Nugroho",
+    "alamat": "Jl. Melati No. 22",
+    "identitas": "05.678.901.2-017.000",
+    "jumlah": "",
+    "keterangan": "Verifikasi data"
+  }
+]
